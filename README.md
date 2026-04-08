@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# my-app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript-projekt byggt med Vite, med Storybook for komponentutveckling.
 
-Currently, two official plugins are available:
+## Snabbstart
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Ga till projektmappen:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd my-app
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Installera beroenden:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+3. Starta utvecklingsservern:
+
+```bash
+npm run dev
+```
+
+4. Oppna i webblasaren (vanligtvis):
+
+```text
+http://localhost:5173
+```
+
+## npm-scripts (fran my-app/package.json)
+
+- `npm run dev`: Startar Vite i utvecklingslage med hot reload.
+- `npm run build`: Kor TypeScript-build (`tsc -b`) och skapar produktionsbuild med Vite.
+- `npm run lint`: Kor ESLint pa hela projektet.
+- `npm run preview`: Startar lokal preview av produktionsbuild.
+- `npm run storybook`: Startar Storybook pa port 6006.
+- `npm run build-storybook`: Bygger en statisk Storybook-version.
+
+## package.json-oversikt
+
+Det finns tva package.json i workspace:
+
+1. `../package.json` (rot)
+2. `./package.json` (denna app)
+
+### 1) Rotens package.json
+
+Rotens package.json innehaller endast:
+
+- dependency: `bootstrap`
+
+Detta tyder pa att roten just nu inte ar den huvudsakliga app-mappen, utan mer en overgripande workspace-niva.
+
+### 2) my-app/package.json
+
+Detta ar huvudfilen for den faktiska React-appen.
+
+#### App-dependencies
+
+- `react`, `react-dom`: Sjalva React-runtime.
+- `@tanstack/react-table`: Tabellfunktionalitet.
+- `react-bootstrap`, `react-bootstrap-icons`: UI-komponenter och ikoner.
+
+#### Dev dependencies
+
+- `vite`, `@vitejs/plugin-react`: Buildverktyg och React-stod.
+- `typescript`, `@types/*`: TypeScript och typer.
+- `eslint`, `typescript-eslint`, `eslint-plugin-*`: Linting.
+- `storybook`, `@storybook/*`, `@chromatic-com/storybook`: Dokumentation och komponentutveckling.
+- `vitest`, `@vitest/*`, `playwright`: Teststod.
+
+## Rekommenderat arbetsflode
+
+- Dagligt arbete: `npm run dev`
+- Kvalitet: `npm run lint`
+- Infor release: `npm run build` och `npm run preview`
+- UI-komponenter och docs: `npm run storybook`
+
+## Projektstruktur (forenkling)
+
+```text
+my-app/
+  src/
+    component/   # ateranvandbara komponenter
+    page/        # sidor/vyer
+    stories/     # Storybook stories
+    types/       # typer/interfaces
+```
+
+## Vanliga kommandon
+
+```bash
+# utveckling
+npm run dev
+
+# lint
+npm run lint
+
+# production build
+npm run build
+
+# preview av build
+npm run preview
+
+# storybook
+npm run storybook
+```
+
+## Tips
+
+- Kor kommandon i `my-app` om inget annat ar specificerat.
+- Om du vill samla allt pa rot-niva kan du senare flytta scripts till rotens package.json eller anvanda npm workspaces.
