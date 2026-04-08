@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -20,40 +20,11 @@ import {
 import { ThreeDotsVertical, XCircleFill } from "react-bootstrap-icons";
 import { Button as StoryButton } from "../stories/Button";
 import "../App.css";
-
-type DateRangeFilterValue = {
-  from?: string;
-  to?: string;
-};
-
-type FilterOptionsMeta = {
-  canFilter?: boolean;
-  dataType?: "string" | "number" | "select" | "date-range";
-  label?: string;
-};
-
-export type DataTableProps<TData extends object> = {
-  data: TData[];
-  columns: ColumnDef<TData, unknown>[];
-  title?: string;
-  headerLeftSlot?: ReactNode;
-  headerRightSlot?: ReactNode;
-  searchPlaceholder?: string;
-  enableGlobalSearch?: boolean;
-  showColumnFilters?: boolean;
-  filterColumns?: string[];
-  pageSizeOptions?: number[];
-  showColumnVisibilityToggle?: boolean;
-  columnVisibilityStorageKey?: string;
-  getRowActions?: (row: TData) => Array<{
-    id: string;
-    label: string;
-    onClick: (row: TData) => void;
-    icon?: ReactNode;
-    variant?: "default" | "danger";
-    disabled?: boolean;
-  }>;
-};
+import type {
+  DataTableProps,
+  DateRangeFilterValue,
+  FilterOptionsMeta,
+} from "../types/data-table.types";
 
 const toSearchableString = (value: unknown): string => {
   if (value == null) return "";
@@ -849,3 +820,4 @@ function DataTable<TData extends object>({
 }
 
 export default DataTable;
+export type { DataTableProps };

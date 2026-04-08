@@ -1,16 +1,6 @@
 import { Button } from "./Button";
 import "./header.css";
-
-type User = {
-  name: string;
-};
-
-export interface HeaderProps {
-  user?: User;
-  onLogin?: () => void;
-  onLogout?: () => void;
-  onCreateAccount?: () => void;
-}
+import type { HeaderProps } from "../types/storybook.types";
 
 export const Header = ({
   user,

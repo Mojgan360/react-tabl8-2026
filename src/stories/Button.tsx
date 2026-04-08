@@ -1,21 +1,7 @@
 import React from "react";
+import type { ButtonProps } from "../types/storybook.types";
 
 import "./button.css";
-
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Is this the principal call to action on the page? */
-  primary?: boolean;
-  /** Primary color variant */
-  primaryVariant?: "blue" | "tertiary" | "pink";
-  /** What background color to use */
-  backgroundColor?: string;
-  /** How large should the button be? */
-  size?: "small" | "medium" | "large";
-  /** Button contents */
-  label: string;
-  /** Optional click handler */
-  onClick?: () => void;
-}
 
 /** Primary UI component for user interaction */
 export const Button = ({

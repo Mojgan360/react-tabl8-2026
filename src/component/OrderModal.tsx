@@ -1,36 +1,7 @@
 import { Form, Modal } from "react-bootstrap";
 import { Button } from "../stories/Button";
-
-type CareUnit = "Vardenhet Nord" | "Vardenhet Syd" | "Vardenhet Ost";
-
-type MedicineOption = {
-  id: string;
-  namn: string;
-  atcKod: string;
-};
-
-type OrderItem = {
-  medicineId: string;
-  medicineName: string;
-  quantity: number;
-};
-
-type OrderModalProps = {
-  show: boolean;
-  isEditing: boolean;
-  careUnit: CareUnit;
-  selectedMedicineId: string;
-  quantity: string;
-  draftItems: OrderItem[];
-  medicines: MedicineOption[];
-  onCareUnitChange: (value: CareUnit) => void;
-  onSelectedMedicineIdChange: (value: string) => void;
-  onQuantityChange: (value: string) => void;
-  onAddItem: () => void;
-  onRemoveItem: (medicineId: string) => void;
-  onClose: () => void;
-  onSave: () => void;
-};
+import type { CareUnit } from "../types/order.types";
+import type { OrderModalProps } from "../types/order-modal.types";
 
 function OrderModal({
   show,

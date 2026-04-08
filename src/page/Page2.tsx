@@ -4,31 +4,14 @@ import DataTable from "../component/DataTable";
 import OrderModal from "../component/OrderModal";
 import { Button } from "../stories/Button";
 import "../App.css";
-import type { Medicine } from "./Page1";
-
-type OrderStatus = "Utkast" | "Skickad" | "Bekraftad" | "Levererad";
-
-type CareUnit = "Vardenhet Nord" | "Vardenhet Syd" | "Vardenhet Ost";
-
-type MedicineOption = {
-  id: string;
-  namn: string;
-  atcKod: string;
-};
-
-type OrderItem = {
-  medicineId: string;
-  medicineName: string;
-  quantity: number;
-};
-
-type Order = {
-  id: number;
-  careUnit: CareUnit;
-  status: OrderStatus;
-  items: OrderItem[];
-  createdAt: string;
-};
+import type { Medicine } from "../types/medicine.types";
+import type {
+  CareUnit,
+  MedicineOption,
+  Order,
+  OrderItem,
+  Page2Props,
+} from "../types/order.types";
 
 const initialOrders: Order[] = [
   {
@@ -51,11 +34,6 @@ const initialOrders: Order[] = [
     ],
   },
 ];
-
-type Page2Props = {
-  medicines: Medicine[];
-  onOrderDelivered: (items: OrderItem[]) => void;
-};
 
 function Page2({ medicines, onOrderDelivered }: Page2Props) {
   const medicineOptions = useMemo<MedicineOption[]>(

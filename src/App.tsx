@@ -2,13 +2,10 @@ import { useState } from "react";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import "./App.css";
-import Page1, { initialMedicines, type Medicine } from "./page/Page1";
+import Page1, { initialMedicines } from "./page/Page1";
 import Page2 from "./page/Page2";
-
-type DeliveredItem = {
-  medicineId: string;
-  quantity: number;
-};
+import type { DeliveredItem } from "./types/app.types";
+import type { Medicine } from "./types/medicine.types";
 
 const LOW_STOCK_THRESHOLD = 50;
 

@@ -5,25 +5,12 @@ import MedicineNameModal from "../component/MedicineNameModal";
 import { Button } from "../stories/Button";
 import "../App.css";
 import { PencilFill, Trash } from "react-bootstrap-icons";
-
-type MedicineForm = "Tablett" | "Kapsel" | "Injektionslosning" | "Oral losning";
-
-export type Medicine = {
-  id: number;
-  namn: string;
-  atcKod: string;
-  form: MedicineForm;
-  styrka: string;
-  lagersaldo: number;
-};
-
-type MedicineInput = {
-  namn: string;
-  atcKod: string;
-  form: MedicineForm;
-  styrka: string;
-  lagersaldo: string;
-};
+import type {
+  Medicine,
+  MedicineForm,
+  MedicineInput,
+  Page1Props,
+} from "../types/medicine.types";
 
 export const initialMedicines: Medicine[] = [
   {
@@ -66,12 +53,6 @@ const emptyInput: MedicineInput = {
   form: "Tablett",
   styrka: "",
   lagersaldo: "",
-};
-
-type Page1Props = {
-  medicines: Medicine[];
-  onMedicinesChange: (next: Medicine[]) => void;
-  lowStockThreshold: number;
 };
 
 function Page1({
@@ -414,3 +395,4 @@ function Page1({
 }
 
 export default Page1;
+export type { Medicine };

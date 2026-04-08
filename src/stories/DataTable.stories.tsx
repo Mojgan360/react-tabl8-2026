@@ -2,15 +2,7 @@ import { useMemo } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ColumnDef } from "@tanstack/react-table";
 import DataTable from "../component/DataTable";
-
-type Person = {
-  id: number;
-  name: string;
-  role: string;
-  city: string;
-  age: number;
-  status: "Active" | "Offline" | "Vacation";
-};
+import type { Person, PersonTableArgs } from "../types/storybook.types";
 
 const people: Person[] = [
   {
@@ -47,14 +39,6 @@ const people: Person[] = [
   },
 ];
 
-type PersonTableArgs = {
-  title?: string;
-  searchPlaceholder?: string;
-  enableGlobalSearch?: boolean;
-  showColumnFilters?: boolean;
-  filterColumns?: string[];
-};
-
 function PersonTable(args: PersonTableArgs) {
   const columns = useMemo<ColumnDef<Person>[]>(
     () => [
@@ -86,18 +70,17 @@ const meta = {
 } satisfies Meta<typeof PersonTable>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: StoryObj<typeof meta> = {};
 
-export const WithCustomTitle: Story = {
+export const WithCustomTitle: StoryObj<typeof meta> = {
   args: {
     title: "Konsulter",
     searchPlaceholder: "Filtrera konsulter...",
   },
 };
 
-export const WithoutGlobalSearch: Story = {
+export const WithoutGlobalSearch: StoryObj<typeof meta> = {
   args: {
     title: "Utan global sok",
     enableGlobalSearch: false,
@@ -105,7 +88,7 @@ export const WithoutGlobalSearch: Story = {
   },
 };
 
-export const OnlyNameAndStatusFilter: Story = {
+export const OnlyNameAndStatusFilter: StoryObj<typeof meta> = {
   args: {
     title: "Filter pa utvalda kolumner",
     filterColumns: ["name", "status"],
