@@ -1,0 +1,57 @@
+.storybook-button {
+  display: inline-block;
+  cursor: pointer;
+  border: 1px solid var(--gray-300, #e0e0e0);
+  border-radius: 0;
+  font-weight: 700;
+  line-height: 1;
+  font-family: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+.storybook-button--primary-blue {
+  background-color: var(--blue-300, #6d9ed0);
+  color: var(--blue-900, #102e4e);
+}
+.storybook-button--primary-tertiary {
+  background-color: var(--blue-100, #bbd2e9);
+  color: var(--blue-900, #102e4e);
+}
+.storybook-button--primary-pink {
+  background-color: var(--gray-100, #dadada);
+  color: var(--gray-800, #4b4b4b);
+}
+.storybook-button--secondary {
+  box-shadow: rgba(18, 74, 118, 0.25) 0px 0px 0px 1px inset;
+  background-color: #eaf4ff;
+  color: #124a76;
+}
+.storybook-button--primary-blue:hover {
+  background-color: var(--blue-400, #518bc7);
+}
+.storybook-button--primary-tertiary:hover {
+  background-color: var(--blue-300, #6d9ed0);
+}
+.storybook-button--primary-pink:hover {
+  background-color: var(--gray-200, #c8c8c8);
+}
+.storybook-button--secondary:hover {
+  background-color: #d8ebff;
+}
+.storybook-button:active {
+  transform: translateY(1px);
+}
+.storybook-button--small {
+  padding: 10px 16px;
+  font-size: 12px;
+}
+.storybook-button--medium {
+  padding: 11px 20px;
+  font-size: 14px;
+}
+.storybook-button--large {
+  padding: 12px 24px;
+  font-size: 16px;
+}
