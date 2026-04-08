@@ -820,4 +820,3 @@ function DataTable<TData extends object>({
 }
 
 export default DataTable;
-export type { DataTableProps };

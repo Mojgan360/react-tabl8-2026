@@ -1,4 +1,3 @@
-import React from "react";
 import type { ButtonProps } from "../types/storybook.types";
 
 import "./button.css";

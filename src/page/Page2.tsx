@@ -4,7 +4,6 @@ import DataTable from "../component/DataTable";
 import OrderModal from "../component/OrderModal";
 import { Button } from "../stories/Button";
 import "../App.css";
-import type { Medicine } from "../types/medicine.types";
 import type {
   CareUnit,
   MedicineOption,
